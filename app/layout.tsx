@@ -1,23 +1,25 @@
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Navbar from "../components/Navbar"; // <-- Navbar di-import di sini
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "TechNova - Company Profile",
-  description: "One-page company profile website built with Next.js",
+export const metadata: Metadata = {
+  title: "TechNova Company Profile",
+  description: "Innovative technology solutions",
 };
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   return (
-    <html lang="en">
+    // Terapkan variabel font ke tag <html>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
-        <Navbar />
-        <main className="pt-16">{children}</main>
-        <Footer />
+        <Navbar /> {/* <-- Navbar ditaruh di sini, di luar {children} */}
+        {children}
       </body>
     </html>
   );
